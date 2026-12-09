@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supermarket Sales Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Supermarket Sales Dashboard</h1>
+      <p class="subtitle">1,000 transactions from 3 branches · Jan-Mar 2019</p>
+    </div>
+    <button id="resetBtn" class="btn">Reset filters</button>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <label>Branch / City
+      <select id="fCity"><option value="">All</option></select>
+    </label>
+    <label>Month
+      <select id="fMonth"><option value="">All</option></select>
+    </label>
+    <label>Customer type
+      <select id="fCustomer"><option value="">All</option></select>
+    </label>
+    <label>Gender
+      <select id="fGender"><option value="">All</option></select>
+    </label>
+    <label>Payment
+      <select id="fPayment"><option value="">All</option></select>
+    </label>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><span>Revenue</span><strong id="kRevenue">-</strong></div>
+    <div class="kpi"><span>Gross income</span><strong id="kIncome">-</strong></div>
+    <div class="kpi"><span>Transactions</span><strong id="kTx">-</strong></div>
+    <div class="kpi"><span>Avg basket</span><strong id="kBasket">-</strong></div>
+    <div class="kpi"><span>Units sold</span><strong id="kUnits">-</strong></div>
+    <div class="kpi"><span>Avg rating</span><strong id="kRating">-</strong></div>
+  </section>
+
+  <section class="grid">
+    <div class="card wide">
+      <h2>Daily revenue <small>(7-day moving average in orange)</small></h2>
+      <div class="chart-box"><canvas id="cDaily"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Revenue by product line</h2>
+      <div class="chart-box"><canvas id="cProduct"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Payment method share</h2>
+      <div class="chart-box"><canvas id="cPayment"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Revenue by hour of day</h2>
+      <div class="chart-box"><canvas id="cHour"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Revenue by weekday</h2>
+      <div class="chart-box"><canvas id="cWeekday"></canvas></div>
+    </div>
+    <div class="card wide">
+      <h2>Product line summary <small>(click a column header to sort)</small></h2>
+      <div class="table-wrap">
+        <table id="tProducts">
+          <thead>
+            <tr>
+              <th data-key="line">Product line</th>
+              <th data-key="revenue" class="num">Revenue</th>
+              <th data-key="share" class="num">Share</th>
+              <th data-key="tx" class="num">Transactions</th>
+              <th data-key="units" class="num">Units</th>
+              <th data-key="basket" class="num">Avg basket</th>
+              <th data-key="rating" class="num">Avg rating</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card insights">
+    <h2>Insights for the current selection</h2>
+    <ul id="insights"></ul>
+  </section>
+
+  <footer>
+    Built by <a href="https://github.com/dtm-67">Dev Mehta</a> with HTML, CSS, JavaScript and Chart.js ·
+    Data: Supermarket Sales dataset (Kaggle / plotly datasets)
+  </footer>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
